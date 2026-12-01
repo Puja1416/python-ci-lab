@@ -40,7 +40,8 @@ pipeline {
 
             steps {
                 sh '''
-                    .venv/bin/ruff check app.py test_app.py
+                    .venv/bin/flake8
+ check app.py test_app.py
                 '''
             }
         }
@@ -68,11 +69,11 @@ pipeline {
 
     post {
         always {
-            junit 'reports/junit.xml'
+            junit testResults: 'reports/junit.xml'
 
             archiveArtifacts artifacts: 'dist/*',
                              fingerprint: true,
-                             allowEmptyArchive: true
+                             allowEmptyResults: true
         }
     }
 }
