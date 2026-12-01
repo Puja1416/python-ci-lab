@@ -32,19 +32,15 @@ pipeline {
         }
 
         stage('Lint') {
-            when {
-                expression {
-                    return params.RUN_LINT
-                }
-            }
-
-            steps {
-                sh '''
-                    .venv/bin/flake8
- check app.py test_app.py
-                '''
-            }
+    when {
+        expression {
+            return params.RUN_LINT
         }
+    }
+    steps {
+        sh '.venv/bin/flake8 app.py test_app.py'
+    }
+}
 
         stage('Unit Testing') {
             steps {
