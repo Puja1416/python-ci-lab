@@ -68,12 +68,18 @@ pipeline {
     }
 
     post {
-        always {
-            junit testResults: 'reports/junit.xml'
-
-            archiveArtifacts artifacts: 'dist/*',
-                             fingerprint: true,
-                             allowEmptyResults: true
+    always {
+        script {
+            if (fileExists('reports/junit.xml')) {
+                junit 'reports/junit.xml'
+            } else {
+                echo 'JUnit report not generated'
+            }
         }
+
+        archiveArtifacts artifacts: 'dist/*',
+                         fingerprint: true,
+                         allowEmptyArchive: true
     }
+}
 }
